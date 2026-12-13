@@ -1,0 +1,174 @@
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    background: #222;
+}
+
+#game {
+    position: relative;
+    width: 100vw;
+    max-width: 500px;
+    height: 100svh;
+    overflow: hidden;
+    touch-action: none;
+    background: url("img/Background.png") center / cover no-repeat;
+}
+
+#status {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px #000;
+}
+
+#musicButton {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 4;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    border: 2px solid white;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 16px;
+}
+
+.statusBlock {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+#livesBlock {
+    align-items: flex-end;
+}
+
+.changeText {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    font-size: 18px;
+    opacity: 0;
+}
+
+#livesChange {
+    right: 0;
+    left: auto;
+}
+
+.changeText.show {
+    animation: changeText 0.9s;
+}
+
+@keyframes changeText {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    20%, 70% {
+        opacity: 1;
+        transform: translateY(4px);
+    }
+}
+
+#player {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    background: url("img/Box.png") center / contain no-repeat;
+}
+
+#player.invincible {
+    animation: invincible 0.15s linear infinite alternate;
+}
+
+@keyframes invincible {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.35;
+    }
+}
+
+.item {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.screen h1,
+.screen h2 {
+    margin: 0 0 15px;
+}
+
+.screen p {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.screen button {
+    padding: 12px 30px;
+    border: 0;
+    border-radius: 8px;
+    background: #e73030;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+.shake {
+    animation: shake 0.35s;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-8px);
+    }
+    50% {
+        transform: translateX(8px);
+    }
+    75% {
+        transform: translateX(-5px);
+    }
+}
